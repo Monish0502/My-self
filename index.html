@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Monish | Portfolio</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+transition:.5s;
+}
+
+body.light{
+background:#f5f5f5;
+color:#111;
+}
+
+/* Loading Screen */
+
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#050816;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+
+
+/* Moving Stars */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+left:0;
+top:0;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:stars 60s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+
+from{
+background-position:0 0;
+}
+
+to{
+background-position:0 1500px;
+}
+
+}
+
+/* Navigation */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+position:fixed;
+width:100%;
+background:rgba(0,0,0,.4);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:cyan;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-size:17px;
+transition:.4s;
+}
+
+nav ul li a:hover{
+color:cyan;
+}
+
+#themeBtn{
+padding:10px 20px;
+border:none;
+border-radius:30px;
+background:cyan;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.profile{
+width:180px;
+height:180px;
+border-radius:50%;
+border:5px solid cyan;
+object-fit:cover;
+box-shadow:0 0 30px cyan;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+from{
+box-shadow:0 0 25px cyan;
+}
+
+to{
+box-shadow:0 0 70px cyan;
+}
+
+}
+
+.hero h1{
+font-size:55px;
+margin-top:25px;
+}
+
+.hero h2{
+margin-top:20px;
+color:cyan;
+height:40px;
+}
+
+.hero p{
+margin-top:15px;
+font-size:20px;
+width:80%;
+max-width:700px;
+}
+
+/* Buttons */
+
+.btns{
+margin-top:35px;
+}
+
+.btns button{
+padding:15px 30px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:35px;
+background:rgba(255,255,255,.12);
+color:white;
+cursor:pointer;
+backdrop-filter:blur(15px);
+transition:.4s;
+}
+
+.btns button:hover{
+background:cyan;
+color:black;
+transform:scale(1.08);
+box-shadow:0 0 25px cyan;
+}
+
+section{
+    padding:90px 10%;
+}
+
+section:not(.hero){
+    display:none;
+}
+.hero{
+    display:flex;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+margin-top:30px;
+box-shadow:0 0 15px rgba(0,255,255,.25);
+}
+
+h2{
+color:cyan;
+margin-bottom:20px;
+}
+
+body.light{
+    background:#f4f7fb;
+    color:#111;
+}
+body.light .card{
+    background:white;
+    color:#111;
+}
+
+body.light nav{
+    background:rgba(255,255,255,.8);
+}
+
+body.light nav .logo{
+    color:#00bcd4;
+}
+
+body.light nav{
+    background:rgba(255,255,255,.8);
+}
+
+body.light .card{
+    background:rgba(255,255,255,.7);
+    color:#111;
+}
+
+body.light nav ul li a{
+    color:#111;
+}
+
+body.light footer{
+    background:#e5e5e5;
+    color:#111;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    padding:30px;
+    margin-top:30px;
+    transition:.4s;
+    box-shadow:0 10px 35px rgba(0,255,255,.2);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,255,255,.5);
+}
+nav{
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+
+#topBtn{
+
+position:fixed;
+
+bottom:30px;
+
+right:30px;
+
+width:55px;
+
+height:55px;
+
+border:none;
+
+border-radius:50%;
+
+background:cyan;
+
+color:#000;
+
+font-size:22px;
+
+cursor:pointer;
+
+display:none;
+
+box-shadow:0 0 20px cyan;
+
+transition:.4s;
+
+z-index:999;
+
+}
+
+#topBtn:hover{
+
+transform:scale(1.15);
+
+}
+
+.social-icons{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+margin-top:25px;
+
+}
+
+.social-icons a{
+
+width:60px;
+
+height:60px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.1);
+
+color:white;
+
+font-size:28px;
+
+text-decoration:none;
+
+transition:.4s;
+
+backdrop-filter:blur(15px);
+
+}
+
+.social-icons a:hover{
+
+background:cyan;
+
+color:#000;
+
+transform:translateY(-8px) scale(1.1);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+/* Dark Theme */
+body.dark nav a{
+    color:white;
+}
+
+/* Light Theme */
+body.light nav a{
+    color:black;
+}
+
+body.light nav{
+    background:#ffffff;
+}
+
+body.dark nav{
+    background:#111827;
+}
+
+.profile{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:auto;
+    box-shadow:0 0 25px #00e5ff;
+}
+
+.profile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+body.light{
+    background:#f4f7fb;
+    color:#111;
+}
+
+body.light .stars{
+    opacity:0;
+}
+
+body.light nav{
+    background:rgba(255,255,255,0.9);
+}
+
+body.light nav ul li a{
+    color:#111;
+}
+
+body.light .hero p{
+    color:#333;
+}
+
+body.light .btns button{
+    color:#111;
+    background:rgba(0,0,0,0.08);
+}
+
+body.light .btns button:hover{
+    background:cyan;
+}
+
+body.light .card{
+    background:white;
+    color:#111;
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="stars"></div>
+
+<nav>
+    <div class="logo">Monish</div>
+
+    <button id="themeBtn">🌙</button>
+</nav>
+
+<section class="hero">
+
+<div class="profile">
+    <img src="monish.jpg" alt="Monish">
+</div>
+
+<h1>Hi, I'm <span style="color:cyan;">Monish</span></h1>
+
+<h2 id="typing"></h2>
+
+<p>
+BCA Student • Web Developer • Technology Enthusiast • Government Exam Aspirant
+</p>
+
+<div class="btns">
+
+<button onclick="showSection('about')">About Me</button>
+
+<button onclick="showSection('education')">Education</button>
+
+<button onclick="showSection('skills')">Skills</button>
+
+<button onclick="showSection('projects')">Projects</button>
+
+<button onclick="showSection('certificates')">Certificates</button>
+
+<button onclick="showSection('contact')">Contact</button>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="card">
+
+<h2>👤 About Me</h2>
+
+<p>
+Hello! I'm <b>Monish</b>, a Bachelor of Computer Applications (BCA) student with a strong passion for technology and innovation. I enjoy learning web development, programming, and creating modern websites. My goal is to continuously improve my skills and build a successful career in the IT industry while also preparing for government competitive examinations.
+</p>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="card">
+
+<h2>🎓 Education</h2>
+
+<p><b>Degree :</b> Bachelor of Computer Applications (BCA)</p>
+
+<p><b>College :</b> C. Abdul Hakeem College (Autonomous)</p>
+
+<p><b>Department :</b> Computer Applications</p>
+
+<p><b>Status :</b> Currently Studying</p>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 align="center">💻 My Skills</h2>
+
+<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:35px;">
+
+<div class="skill">
+<div class="circle" style="background:conic-gradient(cyan 0 324deg,#333 324deg);">
+90%
+</div>
+<h3>HTML</h3>
+</div>
+
+<div class="skill">
+<div class="circle" style="background:conic-gradient(cyan 0 306deg,#333 306deg);">
+85%
+</div>
+<h3>CSS</h3>
+</div>
+
+<div class="skill">
+<div class="circle" style="background:conic-gradient(cyan 0 288deg,#333 288deg);">
+80%
+</div>
+<h3>JavaScript</h3>
+</div>
+
+<div class="skill">
+<div class="circle" style="background:conic-gradient(cyan 0 270deg,#333 270deg);">
+75%
+</div>
+<h3>Java</h3>
+</div>
+
+<div class="skill">
+<div class="circle" style="background:conic-gradient(cyan 0 270deg,#333 270deg);">
+70%
+</div>
+<h3>C++</h3>
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.skill{
+text-align:center;
+}
+
+.circle{
+width:160px;
+height:160px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+font-weight:bold;
+color:white;
+box-shadow:0 0 25px cyan;
+margin-bottom:15px;
+}
+
+</style>
+
+<!-- HOBBIES -->
+
+<section>
+
+<div class="card">
+
+<h2>❤️ Hobbies</h2>
+
+<ul>
+
+<li>Learning New Technologies</li>
+
+<li>Web Designing</li>
+
+<li>Listening to Music</li>
+
+<li>Watching Cricket</li>
+
+<li>Reading Technology Articles</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- INTERESTS -->
+
+<section>
+
+<div class="card">
+
+<h2>🌟 Interests</h2>
+
+<ul>
+
+<li>Artificial Intelligence</li>
+
+<li>Cyber Security</li>
+
+<li>Software Development</li>
+
+<li>Government Exams</li>
+
+<li>Problem Solving</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2 align="center">📂 Projects</h2>
+
+<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:25px;">
+
+<div class="card" style="width:300px;">
+<a href="https://monish0502.github.io/Sports-india/" target="_blank" style="text-decoration:none;color:white;">
+<h3>Sports India Website</h3>
+<p>Responsive sports website using HTML, CSS and JavaScript.</p>
+</a>
+</div>
+
+<div class="card" style="width:300px;">
+<h3>E-Commerce Website</h3>
+<p>Modern shopping website with responsive layout.</p>
+</div>
+
+<div class="card" style="width:300px;">
+<h3>Personal Portfolio</h3>
+<p>Animated personal portfolio with premium UI.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+
+<h2 align="center">🏆 Certificates</h2>
+
+<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:20px;">
+
+<img src="cert1.jpg" width="250" style="border-radius:20px;box-shadow:0 0 20px cyan;">
+
+<img src="cert2.jpg" width="250" style="border-radius:20px;box-shadow:0 0 20px cyan;">
+
+<img src="cert3.jpg" width="250" style="border-radius:20px;box-shadow:0 0 20px cyan;">
+
+<img src="cert4.jpg" width="250" style="border-radius:20px;box-shadow:0 0 20px cyan;">
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="social-icons">
+
+<a href="mailto:monish0502b@gmail.com">
+<i class="fas fa-envelope"></i>
+</a>
+
+<a href="tel:+918610973341">
+<i class="fas fa-phone"></i>
+</a>
+
+<a href="https://github.com/Monish0502" target="_blank">
+<i class="fab fa-github"></i>
+</a>
+
+<a href="https://www.linkedin.com/in/monish-b-217613325" target="_blank">
+<i class="fab fa-linkedin"></i>
+</a>
+
+<a href="https://www.instagram.com/_itz_monish._.05" target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:30px;background:#000;margin-top:50px;">
+
+© 2026 Monish | All Rights Reserved
+
+</footer>
+
+<script>
+function showSection(id){
+
+let sections=document.querySelectorAll("section");
+
+sections.forEach(section=>{
+    if(!section.classList.contains("hero")){
+        section.style.display="none";
+    }
+});
+
+document.getElementById(id).style.display="block";
+
+document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+});
+
+}
+const themeBtn = document.getElementById("themeBtn");
+
+// Load saved theme
+if(localStorage.getItem("theme")=="light"){
+    document.body.classList.add("light");
+    themeBtn.innerHTML="☀️";
+}
+
+themeBtn.onclick=function(){
+
+    document.body.classList.toggle("light");
+
+    if(document.body.classList.contains("light")){
+        localStorage.setItem("theme","light");
+        themeBtn.innerHTML="☀️";
+    }else{
+        localStorage.setItem("theme","dark");
+        themeBtn.innerHTML="🌙";
+    }
+
+}
+
+const topBtn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+
+if(document.documentElement.scrollTop>300){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+}
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+</script>
+<button id="topBtn">
+    <i class="fas fa-arrow-up"></i>
+</button>
+</body>
+
+</html>
